@@ -1154,7 +1154,7 @@ Q.tolerated_minority = parseFloat((Q.spd_r + Q.sapd_r).toFixed(1));
 Q.socialist_front = parseFloat((Q.spd_r).toFixed(1));
 
 if (Q.kpd_relation >= 50) {
-    Q.socialist_front += Q.sapd_r;
+    Q.socialist_front = parseFloat((Q.socialist_front +  Q.sapd_r).toFixed(1));
 }
 
 if (Q.lvp_formed) {
@@ -1208,16 +1208,16 @@ if (Q.dnef_formed) {
     Q.schleicher_left_coalition = parseFloat((Q.dnef_r + Q.spd_r + Q.lvp_r + Q.ddp_r + Q.z_r).toFixed(1));
 }
 
-if (Q.srpd_r_prussia) {
-    Q.weimar_coalition_prussia = parseFloat((Q.weimar_coalition_prussia + Q.srpd_r_prussia).toFixed(1));
-    Q.grand_coalition_prussia = parseFloat((Q.grand_coalition_prussia + Q.srpd_r_prussia).toFixed(1));
-    Q.popular_front_coalition_prussia = parseFloat((Q.popular_front_coalition_prussia + Q.srpd_r_prussia).toFixed(1));
-    Q.neo_weimar_coalition_prussia = parseFloat((Q.neo_weimar_coalition_prussia + Q.srpd_r_prussia).toFixed(1));
-    Q.progressive_coalition_prussia = parseFloat((Q.progressive_coalition_prussia + Q.srpd_r_prussia).toFixed(1));
-    Q.schleicher_left_coalition_prussia = parseFloat((Q.schleicher_left_coalition_prussia + Q.srpd_r_prussia).toFixed(1)); 
-    Q.social_catholic_coalition_prussia = parseFloat((Q.social_catholic_coalition_prussia + Q.srpd_r_prussia).toFixed(1)); 
-    Q.social_liberal_coalition_prussia = parseFloat((Q.social_liberal_coalition_prussia + Q.srpd_r_prussia).toFixed(1)); 
-    Q.socialist_front_prussia = parseFloat((Q.socialist_front_prussia + Q.srpd_r_prussia).toFixed(1));
+if (Q.srpd_r) {
+    Q.weimar_coalition = parseFloat((Q.weimar_coalition + Q.srpd_r).toFixed(1));
+    Q.grand_coalition = parseFloat((Q.grand_coalition + Q.srpd_r).toFixed(1));
+    Q.popular_front_coalition = parseFloat((Q.popular_front_coalition + Q.srpd_r).toFixed(1));
+    Q.neo_weimar_coalition = parseFloat((Q.neo_weimar_coalition + Q.srpd_r).toFixed(1));
+    Q.progressive_coalition = parseFloat((Q.progressive_coalition + Q.srpd_r).toFixed(1));
+    Q.schleicher_left_coalition = parseFloat((Q.schleicher_left_coalition + Q.srpd_r).toFixed(1)); 
+    Q.social_catholic_coalition = parseFloat((Q.social_catholic_coalition + Q.srpd_r).toFixed(1)); 
+    Q.social_liberal_coalition = parseFloat((Q.social_liberal_coalition + Q.srpd_r).toFixed(1)); 
+    Q.socialist_front = parseFloat((Q.socialist_front + Q.srpd_r).toFixed(1));
 }
 
 if (Q.kpd_relation >= 30 && Q.sapd_formed == 1 && Q.sapd_r && Q.weimar_coalition <= 50) {
@@ -2654,7 +2654,7 @@ subtitle: <span style="color: #F4A460;">**SRPD**</span> + <span style="color: #0
 view-if: srpd_formed and srpd_neo_weimar_coalition >= 50 and bourgeois_coalition < 50 and (srpd_weimar_coalition < 50 or bourgeois_parliament_ddp) and dvp_exist and dvp_ideology != "Right" and not rubicon
 on-arrival: chancellor = "Brüning"; chancellor_party = "Z"; spd_in_government = 0; srpd_in_government = 1; in_grand_coalition = 0; in_unity_government = 0; in_srpd_grand_coalition = 0; in_srpd_unity_government = 1; dvp_left += 3; lvp_left += 3; hindenburg_angry = 20; foreign_minister_party = "DVP"; foreign_minister_party = "LVP" if lvp_formed; interior_minister_party = "Z"; justice_minister_party = ddp_name; justice_minister_party = "LVP" if lvp_formed; labor_minister_party = "Z"; reichswehr_minister_party = "I"; economic_minister_party = "DVP"; economic_minister_party = "LVP" if lvp_formed; finance_minister_party = ddp_name; finance_minister_party = "LVP" if lvp_formed; agriculture_minister_party = "Z";
 
-The [? if z_party_name != "CVP": <span style="color: #000000;">Center Party</span>?][? if z_party_name == "CVP": <span style="color: #000000;">**CVP**</span>?] leader, [? if z_leader == "Joos": Joseph Joos?][? if z_leader == "Kaiser": Jakob Kaiser?], has brokered the inclusion of the <span style="color: #F4A460;">**SRPD**</span> in an otherwise bourgeois government.
+The [? if z_party_name != "CVP": <span style="color: #000000;">Center Party</span>?][? if z_party_name == "CVP": <span style="color: #000000;">**CVP**</span>?] leader, [? if z_leader == "Joos": Joseph Joos?][? if z_leader == "Kaiser": Jakob Kaiser?][? if z_leader == "Brüning": Heinrich Brüning?][? if z_leader == "Marx": Wilhelm Marx?][? if z_leader == "Stegerwald": Adam Stegerwald?][? if z_leader == "Kaas": Ludwig Kaas?][? if z_leader == "Guérard": Theodor von Guérard?][? if z_leader == "Adenauer": Konrad Adenauer?][? if z_leader == "Adenauer": Konrad Adenauer?], has brokered the inclusion of the <span style="color: #F4A460;">**SRPD**</span> in an otherwise bourgeois government.
 
 @unity_government
 title: The [? if z_party_name != "CVP": <span style="color: #000000;">Center Party</span>?][? if z_party_name == "CVP": <span style="color: #000000;">**CVP**</span>?] offers a "Government of National Unity" under Chancellor Joseph Wirth.
