@@ -335,7 +335,7 @@ Q.bavaria_seen = 1;
 
 var bavaria_adjustment_factors = {
     spd: 0.75,
-    sapd: 0.0,
+    sapd: 0.4,
     srpd: 0.4,
     kpd: 0.4,
     ddp: 0.0,
@@ -531,7 +531,7 @@ if (Q.sapd_formed) {
         Q.kpo_bavaria_elections_vote += kpo_share * Q.kpd_bavaria_elections_vote;
         Q.kpd_bavaria_elections_vote -= kpo_share * Q.kpd_bavaria_elections_vote;
 
-        if (Q.kpo_bavaria_elections_vote >= 1.4) {
+        if (Q.kpo_bavaria_elections_vote >= 3.3 {
             Q.kpo_r_bavaria = Q.kpd_r_bavaria*kpd_right_bavaria;
             Q.kpo_r_bavaria += kpo_share*Q.kpd_r_bavaria
             Q.kpd_r_bavaria -= Q.kpo_r_bavaria;
