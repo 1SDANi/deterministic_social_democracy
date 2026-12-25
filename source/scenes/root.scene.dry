@@ -765,7 +765,7 @@ Q.timers = ['advisor_action', 'confronting_nazis', 'crisis_program',
     'bruning_event', 'lvp_merger', 'lvp_merger_1', 'lvp_merger_2', 'bourgeois_merger',
     'bourgeois_negotiations_1930', 'bourgeois_negotiations_1930_aftermath', 'schleichers_schemes',
     'bourgeois_negotiations_elections_1930', 'nazi_decay', 'stegerwald_transformation', 'emergency_fundraising', 'red_general', 'weimar_rally', 'nazi_funds',
-    'dsu_policy'];
+    'dsu_policy', 'sapd_kpo'];
 Q.rubicon_timers = ['advisor_action', 'confronting_nazis', 'crisis_program',
     'fundraising', 'ideology',
     'inter_party_relationships', 'international_relations',
@@ -790,7 +790,7 @@ Q.rubicon_timers = ['advisor_action', 'confronting_nazis', 'crisis_program',
     'dnf_decay', 'march_on_berlin', 'prussian_reichsexekution',
     'bruning_event', 'lvp_merger', 'lvp_merger_1', 'lvp_merger_2', 'bourgeois_merger', 'schleichers_schemes',
     'bourgeois_negotiations_elections_1930', 'emergency_fundraising', 'red_general', 'weimar_rally', 'nazi_funds',
-    'campaigning', 'dsu_policy'];
+    'campaigning', 'dsu_policy', 'sapd_kpo'];
 Q.advisor_action_timer = 0;
 // party affairs timers
 Q.confronting_nazis_timer = 0;
@@ -861,6 +861,7 @@ Q.march_on_berlin_timer = 0;
 Q.lvp_merger_timer = 0;
 Q.lvp_merger_1_timer = 0;
 Q.lvp_merger_2_timer = 0;
+Q.sapd_kpo_timer = 0;
 Q.bourgeois_negotiations_1930_timer = 0;
 Q.bourgeois_negotiations_1930_aftermath_timer = 0;
 Q.bourgeois_negotiations_elections_1930_timer = 0;
