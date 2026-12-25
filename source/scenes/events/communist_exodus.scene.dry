@@ -46,8 +46,8 @@ on-arrival: {!
     let kpo_share = ((kpo_socialism - Q.pro_republic) / 200) + ((Q.kpd_relation - 50) / 100);
     let sapd_share = ((Q.pro_republic - kpo_socialism) / 200) + ((50 - Q.kpd_relation) / 100);
     
-    let kpo_v = Q.kpd_votes*kpd_right + sapd_votes*kpo_share;
-    let sapd_v = sapd_votes * sapd_share;
+    let kpo_v = Q.kpd_votes*kpd_right + Q.sapd_votes*kpo_share;
+    let sapd_v = Q.sapd_votes*sapd_share;
 
     Q.kpo_sapd_balance = ((kpo_v/sapd_v)+100)/2;
 !}
