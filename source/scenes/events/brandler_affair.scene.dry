@@ -28,6 +28,6 @@ Surprisingly, the <span style="color: #700000;">KPD</span> have voted to reorgan
 @stalinist
 title: The <span style="color: #700000;">KPD</span> decides
 view-if: kpd_relation < 50 or soviet_relation < 3
-on-arrival: kpd_relation -= 10; workers_kpd -= 4; unemployed_kpd -= 4
+on-arrival: kpd_relation -= 10; workers_kpd -= 4; unemployed_kpd -= 4; sapd_kpo_timer_triggered = 1; sapd_kpo_timer = 6;
 
 The <span style="color: #700000;">KPD</span> leadership have purged yet more of their dissenting elements and are redoubling their efforts in countering the surgent <span style="color: #C43988;">KPO</span>.

@@ -940,7 +940,12 @@ if (Q.rubicon && Q.month_actions >= 1 && Q.month_actions != Q.month_actions_chec
         Q.sa_militancy -= 0.01;
         Q.new_middle_ddp += 2/12;
         Q.new_middle_dvp += 2/12;
-        Q.workers_kpd += 3/12;
+        if (Q.sapd_brandlerites) {
+            Q.workers_sapd += 1/12;
+            Q.workers_kpd += 2/12;
+        } else {
+            Q.workers_kpd += 3/12;
+        }
         Q.workers_dnvp += 3/12;
         if (Q.stegerwald_path) {
             Q.workers_z += 6/12;
@@ -981,7 +986,12 @@ if (Q.rubicon && Q.month_actions >= 1 && Q.month_actions != Q.month_actions_chec
         Q.new_middle_lvp += 10/12;
         Q.old_middle_lvp += 10/12;
         Q.rural_lvp += 6/12;
-        Q.unemployed_kpd += 3/12;
+        if (Q.sapd_brandlerites) {
+            Q.unemployed_sapd += 2/12;
+            Q.unemployed_kpd += 1/12;
+        } else {
+            Q.unemployed_kpd += 3/12;
+        }
         Q.unemployed_spd += 5/12;
         if (Q.dnvp_ideology == "Moderate") {
             Q.catholics_dnvp += 4/12;
@@ -989,6 +999,11 @@ if (Q.rubicon && Q.month_actions >= 1 && Q.month_actions != Q.month_actions_chec
         } else if (Q.dnvp_ideology == "Radical") {
             Q.catholics_dnvp += 2/12;
             Q.catholics_z += 3/12;
+        }
+        if (Q.sapd_formed) {
+            Q.workers_sapd += 2/12;
+            Q.new_middle_sapd += 1/12;
+            Q.unemployed_sapd += 1/12;
         }
         if (Q.srpd_formed) {
             Q.new_middle_srpd += 2/12;
@@ -1301,9 +1316,12 @@ if ((Q.month_actions >= 1 && !Q.rubicon) || (Q.month_actions >= 4 && Q.rubicon))
     if (Q.sapd_formed == 1 && Q.pro_republic >= 75 && Q.kpd_leader != "Conciliators") {
         Q.workers_kpd -= 3/12;
         Q.workers_sapd += 3/12;
-    } else if (Q.sapd_formed && Q.kpd_leader == "Conciliators") {
+    } else if (Q.sapd_formed && Q.kpd_leader == "Conciliators" && !Q.sapd_brandlerites) {
         Q.workers_kpd += 3/12;
         Q.workers_sapd -= 3/12;
+    } else if (Q.sapd_brandlerites) {
+        Q.workers_kpd -= 3/12;
+        Q.workers_sapd += 3/12;
     }
     if (Q.srpd_formed == 1 && Q.pro_republic >= 60 && Q.dstp_maintained) {
         Q.workers_ddp -= 3/12;
@@ -2094,7 +2112,12 @@ if ((Q.month_actions >= 1 && !Q.rubicon) || (Q.month_actions >= 4 && Q.rubicon))
         Q.old_middle_nsdap += 3/12;
         Q.rural_nsdap += 3/12;
         Q.unemployed_nsdap += 3/12;
-        Q.workers_kpd += 2/12;
+        if (Q.sapd_brandlerites) {
+            Q.workers_kpd += 1/12;
+            Q.workers_sapd += 1/12;
+        } else {
+            Q.workers_kpd += 2/12;
+        }
         Q.old_sa_strength = Q.sa_strength;
         Q.sa_strength += (100*(100 - Q.pro_republic) / 100) /12;
         if (Q.sa_banned && Q.sa_strength > Q.old_sa_strength) {
@@ -2316,7 +2339,12 @@ if ((Q.month_actions >= 1 && !Q.rubicon) || (Q.month_actions >= 4 && Q.rubicon))
             }
             if (Q.bruning_toleration_time && Q.spd_votes >= 26 && Q.effective_unemployed >= 20) {
                 Q.workers_spd -= 4/12;
-                Q.workers_kpd += 6/12;
+                if (Q.sapd_brandlerites) {
+                    Q.workers_kpd += 4/12;
+                    Q.workers_sapd += 2/12;
+                } else {
+                    Q.workers_kpd += 6/12;
+                }
                 Q.workers_nsdap += 2/12;
                 Q.new_middle_spd -= 4/12;
                 Q.old_middle_spd -= 4/12;
@@ -2959,6 +2987,13 @@ if (Q.works_program <= 3 && Q.wtb_enactment_continuation_finish > Q.time) {
         Q.catholics_ddp += 1/12;
         Q.catholics_lvp += 1/12;
     }
+}
+
+if (Q.sapd_kpo_timer > 0) {
+    Q.workers_kpd -= 2/12;
+    Q.workers_sapd += 2/12;
+    Q.unemployed_kpd -= 2/12;
+    Q.unemployed_sapd += 2/12;
 }
 
 if (Q.year == 1929 && Q.month == 7) {
@@ -4688,7 +4723,12 @@ if (Q.nazi_decay_timer > 0 && Q.nsdap_votes >= Q.nazi_peak_votes - 10 && !Q.rubi
     Q.sa_militancy -= 0.01;
     Q.new_middle_ddp += 2/12;
     Q.new_middle_dvp += 2/12;
-    Q.workers_kpd += 3/12;
+    if (Q.sapd_brandlerites) {
+        Q.workers_kpd += 2/12;
+        Q.workers_sapd += 1/12;
+    } else {
+        Q.workers_kpd += 3/12;
+    }
     Q.workers_dnvp += 3/12;
     if (Q.srpd_formed) {
         Q.new_middle_srpd += 2/12;
@@ -4734,7 +4774,12 @@ if (Q.nazi_decay_timer > 0 && Q.nsdap_votes >= Q.nazi_peak_votes - 10 && !Q.rubi
     Q.new_middle_lvp += 10/12;
     Q.old_middle_lvp += 10/12;
     Q.rural_lvp += 6/12;
-    Q.unemployed_kpd += 3/12;
+    if (Q.sapd_brandlerites) {
+        Q.unemployed_sapd += 1/12;
+        Q.unemployed_kpd += 2/12;
+    } else {
+        Q.unemployed_kpd += 3/12;
+    }
     Q.unemployed_spd += 5/12;
     if (Q.dnvp_ideology == "Moderate") {
         Q.catholics_dnvp += 4/12;

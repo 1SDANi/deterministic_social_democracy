@@ -1,0 +1,205 @@
+title: A Communist Exodus
+subtitle: The consolidation of the <span style="color: #C43988;">Moderate</span> <span style="color: #9B2233;">Left</span>...
+new-page: true
+on-arrival: kpo_sapd_negotiations_seen = 1;
+view-if: brandler_affair_seen and kpd_leader == "Thälmann" and sapd_kpo_timer_triggered and sapd_kpo_timer = 0
+max-visits: 1
+tags: event
+
+= A Communist Exodus
+
+Following the flight of their membership to the <span style="color: #9B2233;">SAPD</span> in recent months, the <span style="color: #C43988;">KPO</span> has entered talks to merge with our splinter party.
+
+- @kpo_sapd: Negotiations have begun.
+
+@kpo_sapd
+on-arrival: {!
+    let kpd_right = 0.1;
+
+    if (Q.wittorf_exposed) {
+        kpd_right += 0.01;
+    }
+
+    if (Q.rural_conscious) kpd_right += 0.01;
+    if (Q.new_middle_conscious) kpd_right += 0.01;
+    if (Q.bdf_cooperation) kpd_right += 0.01;
+    if (Q.ddp_ideology == "Left" && !Q.lvp_formed) kpd_right += 0.01;
+    if (Q.ddp_ideology == "Right" && !Q.lvp_formed) kpd_right -= 0.01;
+    if (Q.lvp_ideology == "Left" && Q.lvp_formed) kpd_right += 0.01;
+    if (Q.lvp_ideology == "Right" && Q.lvp_formed) kpd_right -= 0.01;
+    if (Q.z_ideology == "Left" && !Q.cvp_formed) kpd_right += 0.01;
+    if (Q.z_ideology == "Right" && !Q.cvp_formed) kpd_right -= 0.01;
+    if (Q.cvp_ideology == "Moderate" && Q.cvp_formed) kpd_right -= 0.01;
+    if (Q.cvp_ideology == "Right" && Q.cvp_formed) kpd_right -= 0.02;
+    if (Q.srpd_formed) kpd_right -= 0.01;
+    if (Q.cvp_formed && Q.dvp_in_cvp) kpd_right += 0.01;
+    if (Q.srpd_in_government) kpd_right -= 0.01;
+
+    if (kpd_right < 0.0) kpd_right = 0.0;
+
+    let kpo_socialism = (Q.socialism - 10) * 2;
+
+    if (kpo_socialism > 100) {
+        kpo_socialism = 100;
+    } 
+
+    let kpo_share = ((kpo_socialism - Q.pro_republic) / 200) + ((Q.kpd_relation - 50) / 100);
+    let sapd_share = ((Q.pro_republic - kpo_socialism) / 200) + ((50 - Q.kpd_relation) / 100);
+    
+    let kpo_v = Q.kpd_votes*kpo_mod + sapd_votes*kpo_share;
+    let sapd_v = sapd_votes * sapd_share;
+
+    Q.kpo_sapd_balance = ((kpo_v/sapd_v)+100)/2;
+!}
+go-to: kpo_sapd_menu
+
+@kpo_sapd_menu
+
+- @brandlerites: A victory for the <span style="color: #C43988;">Brandlerites</span>
+- @socialists: The <span style="color: #9B2233;">SAPD</span> grows
+- @failure: Negotiations fail
+
+@failure
+view-if: kpo_sapd_balance < 35
+
+Surprisingly, the talks have failed. It would appear the <span style="color: #9B2233;">SAPD</span> was unwilling to meet the <span style="color: #C43988;">KPO</span>'s demands.
+
+@brandlerites
+on-arrival: {!
+    let kpd_right = 0.1;
+    let kpd_conciliators = 0.1;
+
+    if (Q.wittorf_exposed) {
+        kpd_right += 0.01;
+        kpd_conciliators -= 0.01;
+    }
+
+    if (Q.rural_conscious) {
+        kpd_right += 0.01;
+        kpd_conciliators -= 0.01;
+    }
+
+    if (Q.new_middle_conscious) {
+        kpd_right += 0.01;
+        kpd_conciliators -= 0.01;
+    }
+
+    if (Q.bdf_cooperation) {
+        kpd_right += 0.01;
+        kpd_conciliators -= 0.01;
+    }
+    
+    if (Q.ddp_ideology == "Left" && !Q.lvp_formed) kpd_right += 0.01;
+    if (Q.ddp_ideology == "Right" && !Q.lvp_formed) kpd_right -= 0.01;
+    if (Q.lvp_ideology == "Left" && Q.lvp_formed) kpd_right += 0.01;
+    if (Q.lvp_ideology == "Right" && Q.lvp_formed) kpd_right -= 0.01;
+    if (Q.z_ideology == "Left" && !Q.cvp_formed) kpd_right += 0.01;
+    if (Q.z_ideology == "Right" && !Q.cvp_formed) kpd_right -= 0.01;
+    if (Q.cvp_ideology == "Moderate" && Q.cvp_formed) kpd_right -= 0.01;
+    if (Q.cvp_ideology == "Right" && Q.cvp_formed) kpd_right -= 0.02;
+    if (Q.srpd_formed) kpd_right -= 0.01;
+    if (Q.cvp_formed && Q.dvp_in_cvp) kpd_right += 0.01;
+    if (Q.srpd_in_government) kpd_right -= 0.01;
+
+    if (Q.works_councils > 0) {
+        kpd_conciliators += Q.works_councils*0.01;
+    }
+    
+    if (Q.nationalization_progress > 0) {
+        kpd_conciliators += Q.nationalization_progress*0.01;
+    }
+
+    if (kpd_right < 0.0) kpd_right = 0.0;
+    if (kpd_conciliators < 0.0) kpd_conciliators = 0.0;
+    
+    if (Q.rural_conscious) {
+        Q.rural_sapd += Q.rural_kpd*(kpd_right + 0.01);
+        Q.rural_kpd -= Q.rural_kpd*(kpd_right + 0.01);
+    } else {
+        Q.rural_sapd += Q.rural_kpd*(kpd_right + 0.02);
+        Q.rural_kpd -= Q.rural_kpd*(kpd_right + 0.02);
+    }
+    
+    Q.old_middle_sapd += Q.old_middle_kpd*(kpd_right + 0.02);
+    Q.old_middle_kpd -= Q.old_middle_kpd*(kpd_right + 0.02);
+    
+    Q.catholics_sapd += Q.catholics_kpd*(kpd_right + 0.01);
+    Q.catholics_kpd -= Q.catholics_kpd*(kpd_right + 0.01);
+    
+    if (Q.new_middle_conscious) {
+        Q.new_middle_sapd += Q.new_middle_kpd*kpd_right;
+        Q.new_middle_kpd -= Q.new_middle_kpd*kpd_right;
+    } else {
+        Q.new_middle_sapd += Q.new_middle_kpd*(kpd_right + 0.01);
+        Q.new_middle_kpd -= Q.new_middle_kpd*(kpd_right + 0.01);
+    }
+
+    Q.workers_sapd += Q.workers_kpd*(kpd_right+kpd_conciliators);
+    Q.workers_kpd -= Q.workers_kpd*(kpd_right+kpd_conciliators);
+
+    Q.unemployed_sapd += Q.unemployed_kpd*(kpd_right - 0.01 + kpd_conciliators);
+    Q.unemployed_kpd -= Q.unemployed_kpd*(kpd_right - 0.0 + kpd_conciliators);
+    Q.kpo_sapd_merged = 1;
+    Q.sapd_brandlerites = 1;
+!}
+view-if: kpo_sapd_balance >= 35 and kpo_sapd_balance < 45
+
+Surprisingly, the <span style="color: #C43988;">Brandlerites</span> have secured major concessiosn in the process of negotiations.
+
+@socialists
+on-arrival: {!
+    let kpd_right = 0.1;
+
+    if (Q.wittorf_exposed) {
+        kpd_right += 0.01;
+    }
+
+    if (Q.rural_conscious) kpd_right += 0.01;
+    if (Q.new_middle_conscious) kpd_right += 0.01;
+    if (Q.bdf_cooperation) kpd_right += 0.01;
+    if (Q.ddp_ideology == "Left" && !Q.lvp_formed) kpd_right += 0.01;
+    if (Q.ddp_ideology == "Right" && !Q.lvp_formed) kpd_right -= 0.01;
+    if (Q.lvp_ideology == "Left" && Q.lvp_formed) kpd_right += 0.01;
+    if (Q.lvp_ideology == "Right" && Q.lvp_formed) kpd_right -= 0.01;
+    if (Q.z_ideology == "Left" && !Q.cvp_formed) kpd_right += 0.01;
+    if (Q.z_ideology == "Right" && !Q.cvp_formed) kpd_right -= 0.01;
+    if (Q.cvp_ideology == "Moderate" && Q.cvp_formed) kpd_right -= 0.01;
+    if (Q.cvp_ideology == "Right" && Q.cvp_formed) kpd_right -= 0.02;
+    if (Q.srpd_formed) kpd_right -= 0.01;
+    if (Q.cvp_formed && Q.dvp_in_cvp) kpd_right += 0.01;
+    if (Q.srpd_in_government) kpd_right -= 0.01;
+
+    if (kpd_right < 0.0) kpd_right = 0.0;
+    
+    if (Q.rural_conscious) {
+        Q.rural_sapd += Q.rural_kpd*(kpd_right + 0.01);
+        Q.rural_kpd -= Q.rural_kpd*(kpd_right + 0.01);
+    } else {
+        Q.rural_sapd += Q.rural_kpd*(kpd_right + 0.02);
+        Q.rural_kpd -= Q.rural_kpd*(kpd_right + 0.02);
+    }
+    
+    Q.old_middle_sapd += Q.old_middle_kpd*(kpd_right + 0.02);
+    Q.old_middle_kpd -= Q.old_middle_kpd*(kpd_right + 0.02);
+    
+    Q.catholics_sapd += Q.catholics_kpd*(kpd_right + 0.01);
+    Q.catholics_kpd -= Q.catholics_kpd*(kpd_right + 0.01);
+    
+    if (Q.new_middle_conscious) {
+        Q.new_middle_sapd += Q.new_middle_kpd*kpd_right;
+        Q.new_middle_kpd -= Q.new_middle_kpd*kpd_right;
+    } else {
+        Q.new_middle_sapd += Q.new_middle_kpd*(kpd_right + 0.01);
+        Q.new_middle_kpd -= Q.new_middle_kpd*(kpd_right + 0.01);
+    }
+
+    Q.workers_sapd += Q.workers_kpd*kpd_right;
+    Q.workers_kpd -= Q.workers_kpd*kpd_right;
+
+    Q.unemployed_sapd += Q.unemployed_kpd*(kpd_right - 0.01);
+    Q.unemployed_kpd -= Q.unemployed_kpd*(kpd_right - 0.01);
+    Q.kpo_sapd_merged = 1;
+!}
+view-if: kpo_sapd_balance >= 45
+
+The <span style="color: #C43988;">KPO</span> has agreed to join the <span style="color: #9B2233;">SAPD</span>.

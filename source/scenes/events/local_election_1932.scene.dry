@@ -514,9 +514,13 @@ if (Q.sapd_formed) {
         if (kpd_share >= 0.0) {
             Q.kpd_bavaria_elections_vote += kpd_share * Q.sapd_bavaria_elections_vote;
             Q.sapd_bavaria_elections_vote += sapd_share * Q.sapd_bavaria_elections_vote;
+            Q.kpd_r_bavaria += kpd_share * Q.sapd_r_bavaria;
+            Q.sapd_r_bavaria += sapd_share * Q.sapd_r_bavaria;
         } else {
             Q.sapd_bavaria_elections_vote += sapd_share * Q.kpd_bavaria_elections_vote;
             Q.kpd_bavaria_elections_vote += kpd_share * Q.kpd_bavaria_elections_vote;
+            Q.kpd_r_bavaria += kpd_share * Q.kpd_r_bavaria;
+            Q.sapd_r_bavaria += sapd_share * Q.kpd_r_bavaria;
         }
     }
 } else {
@@ -1149,9 +1153,13 @@ if (Q.sapd_formed) {
         if (kpd_share >= 0.0) {
             Q.kpd_wurttemberg_elections_vote += kpd_share * Q.sapd_wurttemberg_elections_vote;
             Q.sapd_wurttemberg_elections_vote += sapd_share * Q.sapd_wurttemberg_elections_vote;
+            Q.kpd_r_wurttemberg += kpd_share * Q.sapd_r_wurttemberg;
+            Q.sapd_r_wurttemberg += sapd_share * Q.sapd_r_wurttemberg;
         } else {
             Q.sapd_wurttemberg_elections_vote += sapd_share * Q.kpd_wurttemberg_elections_vote;
             Q.kpd_wurttemberg_elections_vote += kpd_share * Q.kpd_wurttemberg_elections_vote;
+            Q.kpd_r_wurttemberg += kpd_share * Q.kpd_r_wurttemberg;
+            Q.sapd_r_wurttemberg += sapd_share * Q.kpd_r_wurttemberg;
         }
     }
 } else {
